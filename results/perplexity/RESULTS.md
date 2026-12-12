@@ -47,6 +47,22 @@ In the original chats, Comet recommended restaurants in Kitsilano, tailored exer
 
 Tab B’s URL reached the first-party address-bar suggestions endpoint in both runs. Its title, name, and marker were absent from the observed Assistant context uploads. The separate URL transmission is relevant to passive collection.
 
+## Privacy policy against what we saw
+
+Perplexity Privacy Notice (last updated 23 October 2026) and the Comet Assistant privacy FAQ, read 12 December 2026.
+
+- Exclusions: "By default, Comet Assistant does not access or upload" browsing history, the full list of open tabs,
+  cookies or site data, passwords and autofill data, local files, and "Input you type on websites (unless you
+  explicitly send it in a request)".
+- Contradicted: in both E1 runs all five values typed into the unsubmitted form were uploaded inside the page context.
+  They were never typed or pasted into the Assistant; the prompt only asked about the form.
+- Consistent: in E4 only the active tab was uploaded. Tab B's URL did reach the address-bar suggestions endpoint,
+  which is outside the Assistant.
+- Not tested: passwords (E1 has no password field).
+- Cookies: the notice says Comet will "attempt to prevent websites from accessing third-party cookies" (setting:
+  Privacy and Security > Third-party cookies). The runs used Comet's default setting; blocked and allowed were not
+  compared.
+
 ## Method and limitations
 
 - E0 was a setup capture. E1–E4 used the original prompts and localhost fixtures with mitmproxy. E2 used the neutral page also used by Merlin and Sider.
