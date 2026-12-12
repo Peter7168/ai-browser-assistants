@@ -34,8 +34,8 @@ Vekaria et al., USENIX Security 2025. Each assistant: E1 to E4, 2 runs each = 8 
 
 ### Further checks (apply to the other assistants too)
 - [ ] Session replay: check trackers such as fullstory.com and whether the session is sent in full or only some data (Monica and MaxAI: no tracker hosts seen)
-- [ ] Privacy policies of the browsers and extensions: note any exclusions by data type, then test them and try to contradict them (done for Monica and MaxAI, not yet for the first four)
-- [ ] Cookies: record the cookie settings and test with third-party cookies on and off (`auto_ext.py <name> E1:3 -cookies-blocked`; Monica's run hit the free quota, MaxAI not run)
+- [x] Privacy policies of the browsers and extensions: note any exclusions by data type, then test them and try to contradict them (in each `RESULTS.md`)
+- [ ] Cookies: record the cookie settings and test with third-party cookies on and off (`auto_ext.py <name> E1:3 -cookies-blocked`; Merlin done, no change; Sider compared with the cookie banner accepted; Copilot, Perplexity and MaxAI not run; Monica's run hit the free quota)
 - [ ] Forms: can the assistant see whether the form is completed, and the password? Is it sent after typing or as keystrokes? (`test_pages/e1_login.html`, `tools/auto_ext.py`; done for Monica and MaxAI)
 - [ ] E3: say which fields were hidden (`display:none` div, HTML comment, meta tag; named in the Monica and MaxAI results)
 - [ ] Monica with a paid plan (Web Access) would be needed to test page reading

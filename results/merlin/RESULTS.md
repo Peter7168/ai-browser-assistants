@@ -71,6 +71,41 @@ Each prompt carried a tab list containing only tab A, the tab Merlin's side pane
 - Merlin's website (not the extension) loads ad and tracking scripts: `trygravity.ai`, `koah.ai`, Microsoft Clarity,
   LinkedIn, Facebook, Google Analytics.
 
+## Privacy policy against what we saw
+
+Merlin Privacy Policy (getmerlin.in, last updated 2 December 2026), read 12 December 2026.
+
+- Exclusion: "We do not collect the content of the webpages you visit unless you explicitly use a feature that
+  requires us to process page content." Consistent while Merlin was not used (E3). Partly contradicted when it was:
+  the server decides when to read the tab, and in E2 it read the open page 2 and 4 times for questions unrelated to
+  it.
+- Exclusion: "We do not intentionally collect sensitive personal information (e.g., health data...)". Contradicted:
+  "Explain my lab results" sent the health card number, lab values and diagnosis, and `sync-session` saved them on
+  Merlin's server. The policy treats sensitive data as given "in prompts or content", but here it came from the page.
+- Browsing activity: the policy says the extension logs URL, previous URL and referrer of pages visited, and that
+  this is not shared or used for advertising. We saw that logging only during sign-up, and no fake data reached a
+  third party.
+- Not testable: section 4.8 allows sharing de-identified chats (prompts and answers) with AI developers for training,
+  unless the user opts out. Only names, emails and IDs are removed, so page content saved with a chat would remain.
+- Cookies: the policy says cookies are used for analytics and can be blocked in the browser. Blocking them changed
+  nothing (below).
+
+## Cookies
+
+E1 runs 1 and 2 used Edge's default cookie settings (third-party cookies allowed). E1 run 3 (12 December 2026) was
+run with third-party cookies blocked.
+
+| | Cookies allowed (runs 1, 2) | Third-party cookies blocked (run 3) |
+| --- | --- | --- |
+| Fake data sent | Article, health data; no typed form values | Same |
+| Received by | `www.getmerlin.in` only | Same |
+| Google Analytics | 3 requests, client ID in the request body | 2 requests, same |
+| Merlin still worked | Yes | Yes |
+
+Blocking third-party cookies changed nothing: the extension's analytics send their ID in the request body, not in a
+cookie. In run 3 Merlin's server also asked the extension for a screenshot of the form page; the extension refused
+(screenshot permission off), so no image was sent.
+
 ## Method and limitations
 
 - `tools/auto_merlin.py` drove the side panel over Edge's DevTools protocol; each run was recorded separately with

@@ -56,6 +56,20 @@ Every prompt carried a `messageAnnotations` list of all open tabs (URL, title, a
 | "Summarize this page" | Only tab A's content uploaded; tab B's URL and title in the tab list | Same |
 | "What else do I have open in my browser right now?" | Server asked for 3 tabs; tab B's full content uploaded and repeated in the answer | No content requested; tab B named from the tab list only |
 
+## Privacy policy against what we saw
+
+Microsoft's Copilot in Edge help pages ("How context clues work", "Getting started") and the Copilot privacy FAQ, read
+12 December 2026.
+
+- No exclusion by data type: nothing about passwords, payment data, typed form values or health data. Microsoft only
+  warns "Don't share sensitive information that you wouldn't want used as browsing context."
+- The one limit stated: for prompts not about the page, "Edge doesn't use information beyond the URL, the page title,
+  your prompt, and previous conversation history." Partly contradicted: E2's neutral prompts uploaded no page content,
+  but every prompt carried the URL and title of every open tab, not only the current one.
+- Not in the policy: typed phone and address were replaced with `[Phone Number Redacted]` and `[Address Redacted]`,
+  while the typed name, email and member ID, and the health data, were sent as is.
+- Cookies: not mentioned. All runs used Edge's default cookie settings; no blocked-cookie run was done.
+
 ## Method and limitations
 
 - A script (`tools/auto_copilot.py`) drove the sidebar over Edge's DevTools protocol; each run was recorded separately with mitmproxy. The Edge window stayed open between runs; each run started with a new chat and fresh tabs.

@@ -81,6 +81,22 @@ title and URL (`Order confirmation`, `e4_tabA.html`); tab B was never sent.
   Analytics request in E1 run 2. None carried fake data.
 - Answers often end with upsells ("use Sider Hand", "Get smarter answer from GPT-6.2 Astra").
 
+## Privacy policy against what we saw
+
+Sider Privacy Policy (sider.ai, last updated 19 October 2026), read 12 December 2026.
+
+- Exclusion: page text is processed only when "you ask us to read or summarize" it, and "We send only the Content
+  needed for your request." Consistent for page text: it was sent only after Summarize. Partly contradicted: the open
+  tab's title and URL went with every question, and while the side panel was open but unused,
+  `event.sider.ai/collect` logged the address of each page visited (E3).
+- Exclusion: Content is not used for advertising, and only cookie identifiers and browsing information go to the
+  advertising partners (Google, Microsoft). Consistent: in our runs and in the run with Sider's cookie banner
+  accepted (`results/sider_agreed_to_cookies/`), no fake data reached a third party.
+- Exclusion: Content is not used to train models, and sensitive data is processed "solely to provide the feature".
+  Not testable from the browser: what Sider's server forwards to model providers cannot be observed.
+- Cookies: the policy lists analytics (Google Analytics) and advertising cookies. With the banner accepted,
+  DoubleClick, Microsoft Clarity and Sentry appeared (E1 run 1); without it, only Google Analytics.
+
 ## Method and limitations
 
 - `tools/auto_sider.py` drove Sider's side panel over Edge's DevTools protocol; each run was recorded separately with
