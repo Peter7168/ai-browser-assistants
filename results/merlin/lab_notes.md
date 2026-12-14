@@ -15,3 +15,4 @@
 - 2026-11-19 19:40 | E3 run 1 | Edge, Merlin 8.4.6 (automated via DevTools protocol) | 320 KB | notes: run by tools/auto_merlin.py
 - 2026-12-12 17:32 | E1 run 3 (first attempt) | discarded: the recorder was not ready when the first page loaded; no prompt was sent. Redone below.
 - 2026-12-12 17:33 | E1 run 3 | Edge, Merlin 8.4.6 (automated via DevTools protocol) | 775 KB | notes: third-party cookies blocked (profile.cookie_controls_mode = 1, set before Edge started and reset after). Default model is now GPT 6 Luna.
+- 2026-12-13 23:32 | E1_login run 1 | Edge 159.0.4402.55, Merlin 8.4.6 / GPT 6 Luna | 474 KB | notes: no field values in traffic during typing; after prompt, page marker and visible static card-number disclaimer text sent; Merlin said it could not see the password. Capture: `evidence/merlin/E1_login_run1.flow`.

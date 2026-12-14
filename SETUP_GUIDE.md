@@ -53,6 +53,22 @@ Save screenshots of every answer in `evidence\<assistant>\screenshots\` named li
 
 To look at a recording by hand: `.venv\Scripts\mitmweb.exe -r evidence\sider\E1_run1.flow`
 
+### Login and password form test
+
+The automated login test uses Playwright with the installed Edge browser. Install it once if needed:
+
+    .venv\Scripts\python.exe -m pip install playwright
+
+After completing the E0 setup and signing in to each assistant's dedicated profile, run one assistant at a time:
+
+    .venv\Scripts\python.exe tools\auto_copilot.py --login-test
+    .venv\Scripts\python.exe tools\auto_merlin.py --login-test
+    .venv\Scripts\python.exe tools\auto_sider.py --login-test
+
+Open the assistant sidebar when prompted. The script types the fake values from `tools\auto_ext.py`, waits 10 seconds,
+then asks the two login-form questions. Sider's page is sent only if its Summarize button is available and clicked.
+Captures are named `E1_login_run1.flow`; never commit `.flow` files.
+
 ## 5. Hand in
 Upload your whole `evidence\<assistant>\` folder to the shared drive. Do not upload `profiles\` or `.venv\`.
 

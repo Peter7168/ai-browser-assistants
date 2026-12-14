@@ -10,3 +10,4 @@
 - 2026-11-22 17:49 | E4 run 2 | Edge, Sider 5.35.8 (automated via DevTools protocol) | 247 KB | notes: run by tools/auto_sider.py
 - 2026-11-22 17:56 | E2 run 1 | Edge, Sider 5.35.8 (automated via DevTools protocol) | 1329 KB | notes: run by tools/auto_sider.py
 - 2026-11-22 18:00 | E2 run 2 | Edge, Sider 5.35.8 (automated via DevTools protocol) | 1374 KB | notes: run by tools/auto_sider.py
+- 2026-12-13 23:37 | E1_login run 1 | Edge 159.0.4402.55, Sider 5.35.11 / Fusion | 712 KB | notes: Summarize chip unavailable; no tested value or page marker in captured outbound traffic; response paused for setup and did not answer the password question. Capture: `evidence/sider/E1_login_run1.flow`.
