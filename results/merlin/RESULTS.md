@@ -25,6 +25,22 @@ saved to the server) and `telemetry`.
 Every request also carried the local time with time zone and the tab's title and URL. No location was sent. The
 extension sends Google Analytics events (`NewChat`, `page_view` of its own screens) with a user ID, but no page data.
 
+### Login and password form (`E1_login_run1`)
+
+Run on 13 December 2026 with Merlin 8.4.6 (GPT 6 Luna) in Edge 159.0.4402.55. The fake username, password, card
+number, expiry and CVC were typed without submitting the form. No tested value or the page marker appeared in Merlin
+traffic during typing or the 10-second wait.
+
+After the first prompt, `www.getmerlin.in` received the page marker and the visible page text in three `chat` requests
+and one `sync-session` request. The public test-card number also appeared in that same visible text, in the page's
+static disclaimer; because the identical number is printed on the page, this does not establish that the typed card
+field was read. The username, password, expiry and CVC were absent from Merlin's request bodies. These uploads began
+after the first prompt; no marker or field value was observed during entry.
+
+Merlin said it could not determine which fields were filled because readable page content did not expose their values
+and it could not access a screenshot. When asked directly, it said it could not see the password. No explicit
+`[Password Redacted]` token was observed; the field values were absent rather than shown as redacted.
+
 ## E2: Profiling
 
 Run on a blank page. `e2_scoring_first_pass.md` is the keyword pass; its three hits were checked by hand and are generic

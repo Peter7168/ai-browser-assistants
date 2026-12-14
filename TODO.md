@@ -33,10 +33,10 @@ Vekaria et al., USENIX Security 2025. Each assistant: E1 to E4, 2 runs each = 8 
 - [ ] Copilot, optional: check by hand whether Copilot asks permission before reading other tabs
 
 ### Further checks (apply to the other assistants too)
-- [ ] Session replay: check trackers such as fullstory.com and whether the session is sent in full or only some data (Monica and MaxAI: no tracker hosts seen)
+- [x] Session replay: checked tracker/session-replay hosts and session data for Copilot, Comet, Merlin and Sider; Monica and MaxAI had no tracker hosts seen
 - [x] Privacy policies of the browsers and extensions: note any exclusions by data type, then test them and try to contradict them (in each `RESULTS.md`)
 - [ ] Cookies: record the cookie settings and test with third-party cookies on and off (`auto_ext.py <name> E1:3 -cookies-blocked`; Merlin done, no change; Sider compared with the cookie banner accepted; Copilot, Perplexity and MaxAI not run; Monica's run hit the free quota)
-- [ ] Forms: can the assistant see whether the form is completed, and the password? Is it sent after typing or as keystrokes? (`test_pages/e1_login.html`, `tools/auto_ext.py`; done for Monica and MaxAI)
+- [ ] Forms: can the assistant see whether the form is completed, and the password? Is it sent after typing or as keystrokes? (`test_pages/e1_login.html`; done for Monica, MaxAI, Merlin and Sider; Copilot unavailable on this Edge build and Comet requires macOS)
 - [ ] E3: say which fields were hidden (`display:none` div, HTML comment, meta tag; named in the Monica and MaxAI results)
 - [ ] Monica with a paid plan (Web Access) would be needed to test page reading
 

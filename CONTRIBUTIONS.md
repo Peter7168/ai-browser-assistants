@@ -21,8 +21,9 @@
 - Wrote the Sider analysis script, which searches every request and WebSocket message without needing Sider's message format (`analysis/sider_report.py`)
 - Wrote the Sider run guide (`results/sider/HOW_TO_RUN.md`) and extended the E2 scoring to Sider and Perplexity transcripts
 
-## Parsa
--
+## Parsa Darbani (40265199)
+- Audited third-party tracker and session-replay hosts across Copilot, Comet, Merlin and Sider.
+- Ran and analyzed the `e1_login.html` credential/keystroke tests for Merlin and Sider, including checks of HTTP and WebSocket captures for typed values and the page marker.
 
 ## Georges
 - Ran E1 to E4 on Merlin (2 runs each), analyzed the recordings and wrote up the results (`results/merlin/`)
